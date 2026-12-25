@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Design tokens and styles live directly in the application resources, so lookups never depend on
+  loading separate dictionary files at run time. Every color comes from the theme-dictionary brushes;
+  ThemeService rewrites their Color values (from ThemePalette in Presentation) to apply theme and accent instantly.
+  Services/TokenMap.cs lists the same brush keys.
+-->
 <Application
     x:Class="ParvazDM.App.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -7,9 +13,302 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-                <ResourceDictionary Source="ms-appx:///Themes/Tokens.xaml" />
-                <ResourceDictionary Source="ms-appx:///Themes/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="PdmBackgroundBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmLayerBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSurfaceBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSurfaceRaisedBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSurfaceHoverBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmStrokeBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmTextPrimaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmTextSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmTextDisabledBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentHoverBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentPressedBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmOnAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentTextBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentSubtleBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSuccessBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmWarningBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmDangerBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SystemControlForegroundAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SystemControlBackgroundAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ProgressBarForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ProgressRingForegroundThemeBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStroke" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ComboBoxItemPillFillBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#FF8B5CF6" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="PdmBackgroundBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmLayerBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSurfaceBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSurfaceRaisedBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSurfaceHoverBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmStrokeBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmTextPrimaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmTextSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmTextDisabledBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentHoverBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentPressedBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmOnAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentTextBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentSubtleBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSuccessBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmWarningBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmDangerBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SystemControlForegroundAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SystemControlBackgroundAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ProgressBarForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ProgressRingForegroundThemeBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStroke" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ComboBoxItemPillFillBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#FF8B5CF6" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="PdmBackgroundBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmLayerBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSurfaceBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSurfaceRaisedBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSurfaceHoverBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmStrokeBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmTextPrimaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmTextSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmTextDisabledBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentHoverBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentPressedBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmOnAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentTextBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmAccentSubtleBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmSuccessBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmWarningBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="PdmDangerBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SystemControlForegroundAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SystemControlBackgroundAccentBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ProgressBarForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ProgressRingForegroundThemeBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderTrackValueFill" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPointerOver" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStroke" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="HyperlinkButtonForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="ComboBoxItemPillFillBrush" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF8B5CF6" />
+            <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#FF8B5CF6" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+
+
+
+    <!-- Sizes live here because StaticResource cannot see a sibling merged dictionary. -->
+    <CornerRadius x:Key="PdmCornerLarge">12</CornerRadius>
+    <CornerRadius x:Key="PdmCornerMedium">8</CornerRadius>
+    <CornerRadius x:Key="PdmCornerSmall">4</CornerRadius>
+    <x:Double x:Key="PdmDetailsWidth">340</x:Double>
+
+    <Style x:Key="PdmTitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource PdmTextPrimaryBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="PdmSubtitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource PdmTextPrimaryBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="PdmBodyTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{ThemeResource PdmTextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="PdmCaptionTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{ThemeResource PdmTextSecondaryBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="PdmSectionHeaderStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{ThemeResource PdmTextSecondaryBrush}" />
+        <Setter Property="Margin" Value="12,16,12,6" />
+    </Style>
+
+    <!-- URLs, paths and file names are always left-to-right, even in the Persian layout. -->
+    <Style x:Key="PdmLtrTextStyle" TargetType="TextBlock" BasedOn="{StaticResource PdmBodyTextStyle}">
+        <Setter Property="FlowDirection" Value="LeftToRight" />
+        <Setter Property="TextAlignment" Value="DetectFromContent" />
+        <Setter Property="IsTextSelectionEnabled" Value="True" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Segoe UI" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <Style x:Key="PdmCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource PdmSurfaceRaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource PdmStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource PdmCornerLarge}" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <Style x:Key="PdmToolbarButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="MinWidth" Value="36" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="CornerRadius" Value="{StaticResource PdmCornerMedium}" />
+        <Setter Property="Foreground" Value="{ThemeResource PdmTextPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="PdmRowButtonStyle" TargetType="Button" BasedOn="{StaticResource PdmToolbarButtonStyle}">
+        <Setter Property="MinWidth" Value="32" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="6" />
+    </Style>
+
+    <Style x:Key="PdmSidebarListItemStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Margin" Value="4,1" />
+        <Setter Property="CornerRadius" Value="{StaticResource PdmCornerMedium}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <Style x:Key="PdmDownloadRowStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="Margin" Value="8,2" />
+        <Setter Property="CornerRadius" Value="{StaticResource PdmCornerMedium}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <Style x:Key="PdmBadgeStyle" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource PdmAccentSubtleBrush}" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="8,1" />
+        <Setter Property="MinWidth" Value="24" />
+    </Style>
+
+
         </ResourceDictionary>
     </Application.Resources>
 </Application>

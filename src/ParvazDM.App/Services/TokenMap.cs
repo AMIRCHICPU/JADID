@@ -1,6 +1,6 @@
 namespace ParvazDM.App.Services;
 
-/// <summary>Brush key → token and opacity. Generated alongside Themes/Tokens.xaml; both must list the same keys.</summary>
+/// <summary>Brush key → token and opacity. Generated alongside the theme dictionaries in App.xaml; both must list the same keys.</summary>
 internal static class TokenMap
 {
     public static readonly (string Key, string Token, double Alpha)[] Entries =
