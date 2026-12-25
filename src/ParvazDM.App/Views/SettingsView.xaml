@@ -23,18 +23,18 @@
                             <TextBox Header="{x:Bind ViewModel.Strings.SettingsFolder, Mode=OneWay}" Text="{x:Bind ViewModel.Folder, Mode=TwoWay}" FlowDirection="LeftToRight" />
                             <Button Grid.Column="1" VerticalAlignment="Bottom" Content="{x:Bind ViewModel.Strings.Browse, Mode=OneWay}" Command="{x:Bind ViewModel.BrowseFolderCommand}" />
                         </Grid>
-                        <ToggleSwitch Header="{x:Bind ViewModel.Strings.SettingsCategoryFolders, Mode=OneWay}" IsOn="{x:Bind ViewModel.UseCategoryFolders, Mode=TwoWay}" />
+                        <ToggleSwitch OnContent="{x:Bind ViewModel.Strings.SwitchOn, Mode=OneWay}" OffContent="{x:Bind ViewModel.Strings.SwitchOff, Mode=OneWay}" Header="{x:Bind ViewModel.Strings.SettingsCategoryFolders, Mode=OneWay}" IsOn="{x:Bind ViewModel.UseCategoryFolders, Mode=TwoWay}" />
                         <Slider Header="{x:Bind ViewModel.Strings.SettingsConnections, Mode=OneWay}" Minimum="1" Maximum="16" StepFrequency="1" TickFrequency="1"
                                 TickPlacement="BottomRight" Value="{x:Bind ViewModel.Connections, Mode=TwoWay}" />
                         <Slider Header="{x:Bind ViewModel.Strings.SettingsConcurrent, Mode=OneWay}" Minimum="1" Maximum="10" StepFrequency="1" TickFrequency="1"
                                 TickPlacement="BottomRight" Value="{x:Bind ViewModel.Concurrent, Mode=TwoWay}" />
                         <NumberBox Header="{x:Bind ViewModel.Strings.SettingsRetries, Mode=OneWay}" Minimum="0" Maximum="1000" SpinButtonPlacementMode="Inline"
                                    Value="{x:Bind ViewModel.Retries, Mode=TwoWay}" HorizontalAlignment="Left" MinWidth="200" />
-                        <ToggleSwitch Header="{x:Bind ViewModel.Strings.SettingsResumeOnStart, Mode=OneWay}" IsOn="{x:Bind ViewModel.ResumeOnStartup, Mode=TwoWay}" />
-                        <ToggleSwitch Header="{x:Bind ViewModel.Strings.SettingsClipboard, Mode=OneWay}" IsOn="{x:Bind ViewModel.WatchClipboard, Mode=TwoWay}" />
-                        <ToggleSwitch Header="{x:Bind ViewModel.Strings.SettingsNotifications, Mode=OneWay}" IsOn="{x:Bind ViewModel.ShowNotifications, Mode=TwoWay}" />
-                        <ToggleSwitch Header="{x:Bind ViewModel.Strings.SettingsCloseToTray, Mode=OneWay}" IsOn="{x:Bind ViewModel.MinimizeToTray, Mode=TwoWay}" />
-                        <ToggleSwitch Header="{x:Bind ViewModel.Strings.SettingsStartup, Mode=OneWay}" IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}" />
+                        <ToggleSwitch OnContent="{x:Bind ViewModel.Strings.SwitchOn, Mode=OneWay}" OffContent="{x:Bind ViewModel.Strings.SwitchOff, Mode=OneWay}" Header="{x:Bind ViewModel.Strings.SettingsResumeOnStart, Mode=OneWay}" IsOn="{x:Bind ViewModel.ResumeOnStartup, Mode=TwoWay}" />
+                        <ToggleSwitch OnContent="{x:Bind ViewModel.Strings.SwitchOn, Mode=OneWay}" OffContent="{x:Bind ViewModel.Strings.SwitchOff, Mode=OneWay}" Header="{x:Bind ViewModel.Strings.SettingsClipboard, Mode=OneWay}" IsOn="{x:Bind ViewModel.WatchClipboard, Mode=TwoWay}" />
+                        <ToggleSwitch OnContent="{x:Bind ViewModel.Strings.SwitchOn, Mode=OneWay}" OffContent="{x:Bind ViewModel.Strings.SwitchOff, Mode=OneWay}" Header="{x:Bind ViewModel.Strings.SettingsNotifications, Mode=OneWay}" IsOn="{x:Bind ViewModel.ShowNotifications, Mode=TwoWay}" />
+                        <ToggleSwitch OnContent="{x:Bind ViewModel.Strings.SwitchOn, Mode=OneWay}" OffContent="{x:Bind ViewModel.Strings.SwitchOff, Mode=OneWay}" Header="{x:Bind ViewModel.Strings.SettingsCloseToTray, Mode=OneWay}" IsOn="{x:Bind ViewModel.MinimizeToTray, Mode=TwoWay}" />
+                        <ToggleSwitch OnContent="{x:Bind ViewModel.Strings.SwitchOn, Mode=OneWay}" OffContent="{x:Bind ViewModel.Strings.SwitchOff, Mode=OneWay}" Header="{x:Bind ViewModel.Strings.SettingsStartup, Mode=OneWay}" IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}" />
                     </StackPanel>
                 </Border>
 
@@ -112,7 +112,7 @@
                                              PasswordChanged="OnProxyPasswordChanged" FlowDirection="LeftToRight" />
                             </Grid>
                             <TextBlock Text="{x:Bind ViewModel.Strings.ProxyPasswordNote, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" />
-                            <ToggleSwitch Header="{x:Bind ViewModel.Strings.ProxyBypassLocal, Mode=OneWay}" IsOn="{x:Bind ViewModel.ProxyBypassLocal, Mode=TwoWay}" />
+                            <ToggleSwitch OnContent="{x:Bind ViewModel.Strings.SwitchOn, Mode=OneWay}" OffContent="{x:Bind ViewModel.Strings.SwitchOff, Mode=OneWay}" Header="{x:Bind ViewModel.Strings.ProxyBypassLocal, Mode=OneWay}" IsOn="{x:Bind ViewModel.ProxyBypassLocal, Mode=TwoWay}" />
                             <Button Style="{StaticResource AccentButtonStyle}" Content="{x:Bind ViewModel.Strings.ProxyApply, Mode=OneWay}" Command="{x:Bind ViewModel.ApplyProxyCommand}" />
                         </StackPanel>
                     </StackPanel>

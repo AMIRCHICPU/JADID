@@ -219,4 +219,6 @@ public sealed partial class Strings
     public string Hours => Get(nameof(Hours));
     public string Minutes => Get(nameof(Minutes));
     public string Seconds => Get(nameof(Seconds));
+    public string SwitchOn => Get(nameof(SwitchOn));
+    public string SwitchOff => Get(nameof(SwitchOff));
 }

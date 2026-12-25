@@ -213,5 +213,7 @@
   "NotifyOpenFolder": "Show in folder",
   "Hours": "h",
   "Minutes": "m",
-  "Seconds": "s"
+  "Seconds": "s",
+  "SwitchOn": "On",
+  "SwitchOff": "Off"
 }

@@ -213,5 +213,7 @@
   "NotifyOpenFolder": "نمایش در پوشه",
   "Hours": "ساعت",
   "Minutes": "دقیقه",
-  "Seconds": "ثانیه"
+  "Seconds": "ثانیه",
+  "SwitchOn": "روشن",
+  "SwitchOff": "خاموش"
 }

@@ -138,9 +138,36 @@ public partial class App : Application
     /// </summary>
     private async Task RunSmokeAsync()
     {
-        if (_viewModel is null) return;
+        if (_viewModel is null || _host is null) return;
         var settings = _viewModel.Settings;
-        await Task.Delay(TimeSpan.FromSeconds(8));
+
+        // A real multi-connection download, shown with its details panel.
+        var item = await _host.Manager.AddAsync(new ParvazDM.Core.Queue.AddDownloadRequest
+        {
+            Url = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe",
+            Directory = Path.Combine(Path.GetTempPath(), "ParvazSmoke"),
+            Connections = 8,
+        });
+        WriteLog("trace.log", "SMOKE download added " + item.Id);
+        await Task.Delay(TimeSpan.FromSeconds(3));
+        _viewModel.IsDetailsOpen = true;
+        _viewModel.SelectedItem = _viewModel.Items.FirstOrDefault();
+
+        // Video metadata through the bundled yt-dlp; logged only, since video sites may block CI machines.
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                var info = await _host.YtDlp.GetInfoAsync("https://www.youtube.com/watch?v=jNQXAC9IVRw", CancellationToken.None);
+                WriteLog("trace.log", $"SMOKE video ok: {info.Title} qualities={info.Qualities.Count} subtitles={info.Subtitles.Count}");
+            }
+            catch (Exception ex)
+            {
+                WriteLog("trace.log", "SMOKE video failed: " + ex.Message);
+            }
+        });
+
+        await Task.Delay(TimeSpan.FromSeconds(6));
         _viewModel.IsSettingsOpen = true;
         WriteLog("trace.log", "SMOKE settings-fa");
         await Task.Delay(TimeSpan.FromSeconds(5));
@@ -154,7 +181,10 @@ public partial class App : Application
         await Task.Delay(TimeSpan.FromSeconds(5));
         _viewModel.IsSettingsOpen = false;
         _viewModel.IsDetailsOpen = true;
-        WriteLog("trace.log", "SMOKE list-en-light");
+        _viewModel.SelectedItem = _viewModel.Items.FirstOrDefault();
+        await Task.Delay(TimeSpan.FromSeconds(4));
+        var done = _host.Manager.Items.FirstOrDefault(i => i.Id == item.Id);
+        WriteLog("trace.log", $"SMOKE download status={done?.Status} bytes={done?.DownloadedBytes}/{done?.TotalBytes}");
     }
 
     /// <summary>Appends to a log file in %LOCALAPPDATA%\ParvazDM. Logs stay on this PC and are never sent anywhere.</summary>
