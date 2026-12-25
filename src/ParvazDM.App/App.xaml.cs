@@ -49,6 +49,7 @@ public partial class App : Application
 
     private async Task LaunchAsync()
     {
+        if (Environment.GetEnvironmentVariable("PARVAZ_TRACE") == "1") Diagnose();
         var dispatcher = new WinUiDispatcher(DispatcherQueue.GetForCurrentThread());
         var theme = new ThemeService();
         var shell = new ShellService();
@@ -130,6 +131,27 @@ public partial class App : Application
 
     private void OnUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e) =>
         WriteLog("crash.log", e.Message + Environment.NewLine + e.Exception);
+
+    /// <summary>Builds each view on its own so a startup failure names the view that caused it (PARVAZ_TRACE=1 only).</summary>
+    private static void Diagnose()
+    {
+        foreach (var (name, create) in new (string, Func<object>)[]
+        {
+            ("SettingsView", () => new Views.SettingsView()),
+            ("ShellView", () => new Views.ShellView()),
+        })
+        {
+            try
+            {
+                create();
+                WriteLog("trace.log", "DIAG ok " + name);
+            }
+            catch (Exception ex)
+            {
+                WriteLog("trace.log", $"DIAG fail {name}: {ex.Message} | {ex.InnerException?.Message}");
+            }
+        }
+    }
 
     /// <summary>Appends to a log file in %LOCALAPPDATA%\ParvazDM. Logs stay on this PC and are never sent anywhere.</summary>
     public static void WriteLog(string file, string text)
