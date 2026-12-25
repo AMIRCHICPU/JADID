@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="ParvazDM.App.Views.ShellView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ParvazDM.Presentation.ViewModels"
+    xmlns:views="using:ParvazDM.App.Views"
+    xmlns:controls="using:ParvazDM.App.Controls"
+    xmlns:h="using:ParvazDM.App.Helpers"
+    x:Name="Root">
+
+    <Grid x:Name="LayoutRoot">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Title bar: always left-to-right so it never sits under the window's caption buttons. -->
+        <Grid x:Name="TitleBar" Grid.Row="0" FlowDirection="LeftToRight" Padding="16,0,150,0" Background="Transparent">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Image Source="ms-appx:///Assets/AppIcon-256.png" Width="18" Height="18" />
+                <TextBlock Text="{x:Bind ViewModel.Strings.AppTitle, Mode=OneWay}" FontSize="13" VerticalAlignment="Center"
+                           Foreground="{ThemeResource PdmTextSecondaryBrush}" FlowDirection="{x:Bind h:Ui.Direction(ViewModel.Strings.IsRtl), Mode=OneWay}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="248" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition x:Name="DetailsColumn" Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ───────────── Sidebar ───────────── -->
+            <Grid Grid.Column="0" Padding="8,0,8,12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Spacing="8" Margin="4,4,4,12">
+                    <Button Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" Height="40"
+                            CornerRadius="{StaticResource PdmCornerMedium}" Command="{x:Bind ViewModel.AddDownloadCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE710;" FontSize="14" />
+                            <TextBlock Text="{x:Bind ViewModel.Strings.AddDownload, Mode=OneWay}" />
+                        </StackPanel>
+                    </Button>
+                    <Button HorizontalAlignment="Stretch" Height="40" CornerRadius="{StaticResource PdmCornerMedium}"
+                            Command="{x:Bind ViewModel.AddVideoCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE714;" FontSize="14" />
+                            <TextBlock Text="{x:Bind ViewModel.Strings.AddVideo, Mode=OneWay}" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <ListView x:Name="SectionList" ItemsSource="{x:Bind ViewModel.Sections}" SelectionMode="Single"
+                                  ItemContainerStyle="{StaticResource PdmSidebarListItemStyle}" SelectionChanged="OnSectionSelected">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SectionItem">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" />
+                                        <TextBlock Grid.Column="1" Text="{x:Bind Label, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <Border Grid.Column="2" Style="{StaticResource PdmBadgeStyle}" Visibility="{x:Bind h:Ui.VisibleIfText(CountText), Mode=OneWay}">
+                                            <TextBlock Text="{x:Bind CountText, Mode=OneWay}" FontSize="11" HorizontalAlignment="Center" Foreground="{ThemeResource PdmAccentTextBrush}" />
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+
+                        <TextBlock Style="{StaticResource PdmSectionHeaderStyle}" Text="{x:Bind ViewModel.Strings.NavCategories, Mode=OneWay}" />
+
+                        <ListView x:Name="CategoryList" ItemsSource="{x:Bind ViewModel.CategorySections}" SelectionMode="Single"
+                                  ItemContainerStyle="{StaticResource PdmSidebarListItemStyle}" SelectionChanged="OnSectionSelected">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SectionItem">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" />
+                                        <TextBlock Grid.Column="1" Text="{x:Bind Label, Mode=OneWay}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <Border Grid.Column="2" Style="{StaticResource PdmBadgeStyle}" Visibility="{x:Bind h:Ui.VisibleIfText(CountText), Mode=OneWay}">
+                                            <TextBlock Text="{x:Bind CountText, Mode=OneWay}" FontSize="11" HorizontalAlignment="Center" Foreground="{ThemeResource PdmAccentTextBrush}" />
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Button Grid.Row="2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Height="40" Margin="4,8,4,0"
+                        Background="Transparent" BorderThickness="0" CornerRadius="{StaticResource PdmCornerMedium}"
+                        Command="{x:Bind ViewModel.OpenSettingsCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <FontIcon Glyph="&#xE713;" FontSize="16" />
+                        <TextBlock Text="{x:Bind ViewModel.Strings.NavSettings, Mode=OneWay}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- ───────────── Main list ───────────── -->
+            <Border Grid.Column="1" Background="{ThemeResource PdmLayerBrush}" BorderBrush="{ThemeResource PdmStrokeBrush}"
+                    BorderThickness="1" CornerRadius="12,12,0,0" Visibility="{x:Bind h:Ui.Collapsed(ViewModel.IsSettingsOpen), Mode=OneWay}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Toolbar -->
+                    <Grid Padding="12,10" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="340" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="SearchBox" Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 PlaceholderText="{x:Bind ViewModel.Strings.SearchPlaceholder, Mode=OneWay}" VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" HorizontalAlignment="Center">
+                            <Button Style="{StaticResource PdmToolbarButtonStyle}" Command="{x:Bind ViewModel.ResumeCommand}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.Strings.Resume, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE768;" FontSize="16" />
+                            </Button>
+                            <Button Style="{StaticResource PdmToolbarButtonStyle}" Command="{x:Bind ViewModel.PauseCommand}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.Strings.Pause, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE769;" FontSize="16" />
+                            </Button>
+                            <Button Style="{StaticResource PdmToolbarButtonStyle}" Command="{x:Bind ViewModel.RestartCommand}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.Strings.Restart, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE72C;" FontSize="16" />
+                            </Button>
+                            <Button Style="{StaticResource PdmToolbarButtonStyle}" Command="{x:Bind ViewModel.RemoveCommand}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.Strings.Remove, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE74D;" FontSize="16" />
+                            </Button>
+                            <AppBarSeparator />
+                            <Button Style="{StaticResource PdmToolbarButtonStyle}" Command="{x:Bind ViewModel.MoveUpCommand}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.Strings.MoveUp, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE74A;" FontSize="16" />
+                            </Button>
+                            <Button Style="{StaticResource PdmToolbarButtonStyle}" Command="{x:Bind ViewModel.MoveDownCommand}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.Strings.MoveDown, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE74B;" FontSize="16" />
+                            </Button>
+                            <DropDownButton Background="Transparent" BorderThickness="0"
+                                            ToolTipService.ToolTip="{x:Bind ViewModel.Strings.Priority, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE7C1;" FontSize="16" />
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.PriorityHigh, Mode=OneWay}" Command="{x:Bind ViewModel.SetPriorityCommand}" CommandParameter="High" />
+                                        <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.PriorityNormal, Mode=OneWay}" Command="{x:Bind ViewModel.SetPriorityCommand}" CommandParameter="Normal" />
+                                        <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.PriorityLow, Mode=OneWay}" Command="{x:Bind ViewModel.SetPriorityCommand}" CommandParameter="Low" />
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                            <AppBarSeparator />
+                            <Button Style="{StaticResource PdmToolbarButtonStyle}" Command="{x:Bind ViewModel.ResumeAllCommand}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.Strings.ResumeAll, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE8B0;" FontSize="16" />
+                            </Button>
+                            <Button Style="{StaticResource PdmToolbarButtonStyle}" Command="{x:Bind ViewModel.PauseAllCommand}"
+                                    ToolTipService.ToolTip="{x:Bind ViewModel.Strings.PauseAll, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE71A;" FontSize="16" />
+                            </Button>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2">
+                            <DropDownButton x:Name="SortButton" Background="Transparent" BorderThickness="0"
+                                            ToolTipService.ToolTip="{x:Bind ViewModel.Strings.SortBy, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE8CB;" FontSize="16" />
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout x:Name="SortMenu" Opening="OnSortMenuOpening">
+                                        <RadioMenuFlyoutItem x:Name="SortQueueItem" GroupName="sort" Text="{x:Bind ViewModel.Strings.SortQueue, Mode=OneWay}" Click="OnSortClicked" Tag="Queue" />
+                                        <RadioMenuFlyoutItem x:Name="SortNameItem" GroupName="sort" Text="{x:Bind ViewModel.Strings.SortName, Mode=OneWay}" Click="OnSortClicked" Tag="Name" />
+                                        <RadioMenuFlyoutItem x:Name="SortSizeItem" GroupName="sort" Text="{x:Bind ViewModel.Strings.SortSize, Mode=OneWay}" Click="OnSortClicked" Tag="Size" />
+                                        <RadioMenuFlyoutItem x:Name="SortDateItem" GroupName="sort" Text="{x:Bind ViewModel.Strings.SortDate, Mode=OneWay}" Click="OnSortClicked" Tag="Date" />
+                                        <RadioMenuFlyoutItem x:Name="SortProgressItem" GroupName="sort" Text="{x:Bind ViewModel.Strings.SortProgress, Mode=OneWay}" Click="OnSortClicked" Tag="Progress" />
+                                        <MenuFlyoutSeparator />
+                                        <ToggleMenuFlyoutItem Text="{x:Bind ViewModel.Strings.SortDescending, Mode=OneWay}" IsChecked="{x:Bind ViewModel.SortDescending, Mode=TwoWay}" />
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                            <ToggleButton Background="Transparent" BorderThickness="0" IsChecked="{x:Bind ViewModel.IsDetailsOpen, Mode=TwoWay}"
+                                          ToolTipService.ToolTip="{x:Bind ViewModel.Strings.ToggleDetails, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE8A0;" FontSize="16" />
+                            </ToggleButton>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Clipboard link detected -->
+                    <InfoBar Grid.Row="1" Margin="12,0,12,8" Severity="Informational" IsClosable="True"
+                             IsOpen="{x:Bind ViewModel.IsClipboardBarOpen, Mode=OneWay}"
+                             Message="{x:Bind ViewModel.ClipboardText, Mode=OneWay}"
+                             CloseButtonCommand="{x:Bind ViewModel.DismissClipboardCommand}">
+                        <InfoBar.ActionButton>
+                            <Button Style="{StaticResource AccentButtonStyle}" Content="{x:Bind ViewModel.Strings.ClipboardAdd, Mode=OneWay}"
+                                    Command="{x:Bind ViewModel.AddFromClipboardCommand}" />
+                        </InfoBar.ActionButton>
+                    </InfoBar>
+
+                    <Grid Grid.Row="2" x:Name="DropArea" AllowDrop="True" DragOver="OnDragOver" DragLeave="OnDragLeave" Drop="OnDrop" Background="Transparent">
+                        <ListView x:Name="DownloadList" ItemsSource="{x:Bind ViewModel.Items}" SelectionMode="Extended"
+                                  ItemContainerStyle="{StaticResource PdmDownloadRowStyle}" SelectionChanged="OnDownloadSelectionChanged"
+                                  DoubleTapped="OnRowDoubleTapped" RightTapped="OnRowRightTapped"
+                                  ItemContainerTransitions="{StaticResource PdmListTransitions}" Padding="0,0,0,12">
+                            <ListView.ContextFlyout>
+                                <MenuFlyout x:Name="RowMenu">
+                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.Resume, Mode=OneWay}" Command="{x:Bind ViewModel.ResumeCommand}" Icon="Play" />
+                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.Pause, Mode=OneWay}" Command="{x:Bind ViewModel.PauseCommand}" Icon="Pause" />
+                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.Restart, Mode=OneWay}" Command="{x:Bind ViewModel.RestartCommand}" Icon="Refresh" />
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.OpenFile, Mode=OneWay}" Command="{x:Bind ViewModel.OpenFileCommand}" Icon="OpenFile" />
+                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.OpenFolder, Mode=OneWay}" Command="{x:Bind ViewModel.OpenFolderCommand}" Icon="Folder" />
+                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.CopyLink, Mode=OneWay}" Command="{x:Bind ViewModel.CopyLinkCommand}" Icon="Copy" />
+                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.ReplaceLink, Mode=OneWay}" Command="{x:Bind ViewModel.ReplaceLinkCommand}" Icon="Link" />
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.Remove, Mode=OneWay}" Command="{x:Bind ViewModel.RemoveCommand}" Icon="Delete" />
+                                </MenuFlyout>
+                            </ListView.ContextFlyout>
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DownloadItemViewModel">
+                                    <Grid ColumnSpacing="14" Padding="0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" MinWidth="96" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Width="40" Height="40" CornerRadius="10" Background="{ThemeResource PdmAccentSubtleBrush}" VerticalAlignment="Center">
+                                            <FontIcon Glyph="{x:Bind Glyph, Mode=OneWay}" FontSize="18" Foreground="{ThemeResource PdmAccentTextBrush}" />
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                                       FlowDirection="LeftToRight" TextAlignment="DetectFromContent" />
+                                            <ProgressBar Value="{x:Bind ProgressValue, Mode=OneWay}" IsIndeterminate="{x:Bind IsIndeterminate, Mode=OneWay}"
+                                                         ShowError="{x:Bind IsError, Mode=OneWay}" ShowPaused="{x:Bind IsPaused, Mode=OneWay}" Maximum="100" />
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind StatusText, Mode=OneWay}" />
+                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="·" />
+                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind DownloadedText, Mode=OneWay}" />
+                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="/" />
+                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind SizeText, Mode=OneWay}" />
+                                            </StackPanel>
+                                            <TextBlock Text="{x:Bind MessageText, Mode=OneWay}" FontSize="12" TextWrapping="Wrap" MaxLines="2"
+                                                       Foreground="{ThemeResource PdmWarningBrush}" Visibility="{x:Bind HasMessage, Mode=OneWay}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+                                            <TextBlock Text="{x:Bind PercentText, Mode=OneWay}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                            <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind SpeedText, Mode=OneWay}" HorizontalAlignment="Right" />
+                                            <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind EtaText, Mode=OneWay}" HorizontalAlignment="Right" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Spacing="2">
+                                            <Button Style="{StaticResource PdmRowButtonStyle}" Visibility="{x:Bind CanPause, Mode=OneWay}"
+                                                    ToolTipService.ToolTip="{x:Bind Strings.Pause, Mode=OneWay}" Click="OnRowPause">
+                                                <FontIcon Glyph="&#xE769;" FontSize="14" />
+                                            </Button>
+                                            <Button Style="{StaticResource PdmRowButtonStyle}" Visibility="{x:Bind CanResume, Mode=OneWay}"
+                                                    ToolTipService.ToolTip="{x:Bind Strings.Resume, Mode=OneWay}" Click="OnRowResume">
+                                                <FontIcon Glyph="&#xE768;" FontSize="14" />
+                                            </Button>
+                                            <Button Style="{StaticResource PdmRowButtonStyle}"
+                                                    ToolTipService.ToolTip="{x:Bind Strings.OpenFolder, Mode=OneWay}" Click="OnRowFolder">
+                                                <FontIcon Glyph="&#xE838;" FontSize="14" />
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+
+                        <!-- Loading -->
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}">
+                            <ProgressRing IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Width="40" Height="40" />
+                            <TextBlock Text="{x:Bind ViewModel.Strings.LoadingText, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" HorizontalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Error -->
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" MaxWidth="420" Visibility="{x:Bind ViewModel.HasLoadError, Mode=OneWay}">
+                            <FontIcon Glyph="&#xE783;" FontSize="40" Foreground="{ThemeResource PdmDangerBrush}" />
+                            <TextBlock Text="{x:Bind ViewModel.Strings.LoadErrorTitle, Mode=OneWay}" Style="{StaticResource PdmSubtitleTextStyle}" HorizontalAlignment="Center" />
+                            <TextBlock Text="{x:Bind ViewModel.LoadErrorText, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" TextWrapping="Wrap" TextAlignment="Center" />
+                            <Button Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Content="{x:Bind ViewModel.Strings.Retry, Mode=OneWay}" Command="{x:Bind ViewModel.RetryLoadCommand}" />
+                        </StackPanel>
+
+                        <!-- Empty -->
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" MaxWidth="420" Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}">
+                            <Border Width="72" Height="72" CornerRadius="36" Background="{ThemeResource PdmAccentSubtleBrush}" HorizontalAlignment="Center">
+                                <FontIcon Glyph="&#xE896;" FontSize="30" Foreground="{ThemeResource PdmAccentTextBrush}" />
+                            </Border>
+                            <TextBlock Text="{x:Bind ViewModel.Strings.EmptyTitle, Mode=OneWay}" Style="{StaticResource PdmSubtitleTextStyle}" HorizontalAlignment="Center" />
+                            <TextBlock Text="{x:Bind ViewModel.Strings.EmptyBody, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" TextWrapping="Wrap" TextAlignment="Center" />
+                            <Button Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Content="{x:Bind ViewModel.Strings.AddDownload, Mode=OneWay}" Command="{x:Bind ViewModel.AddDownloadCommand}" />
+                        </StackPanel>
+
+                        <!-- Nothing matches the current view -->
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" Visibility="{x:Bind ViewModel.IsFilteredEmpty, Mode=OneWay}">
+                            <FontIcon Glyph="&#xE721;" FontSize="32" Foreground="{ThemeResource PdmTextSecondaryBrush}" />
+                            <TextBlock Text="{x:Bind ViewModel.Strings.EmptyFilteredTitle, Mode=OneWay}" Style="{StaticResource PdmSubtitleTextStyle}" HorizontalAlignment="Center" />
+                            <TextBlock Text="{x:Bind ViewModel.Strings.EmptyFilteredBody, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" HorizontalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Drop hint -->
+                        <Border x:Name="DropHint" Visibility="Collapsed" Margin="12" CornerRadius="{StaticResource PdmCornerLarge}"
+                                BorderBrush="{ThemeResource PdmAccentBrush}" BorderThickness="2" Background="{ThemeResource PdmAccentSubtleBrush}" Opacity="0.95">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+                                <FontIcon Glyph="&#xE896;" FontSize="36" Foreground="{ThemeResource PdmAccentTextBrush}" />
+                                <TextBlock Text="{x:Bind ViewModel.Strings.DropHint, Mode=OneWay}" Style="{StaticResource PdmSubtitleTextStyle}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- ───────────── Details panel ───────────── -->
+            <Border x:Name="DetailsPanel" Grid.Column="2" Width="{StaticResource PdmDetailsWidth}" Background="{ThemeResource PdmLayerBrush}"
+                    BorderBrush="{ThemeResource PdmStrokeBrush}" BorderThickness="0,1,1,0" CornerRadius="0,12,0,0"
+                    Visibility="{x:Bind DetailsVisible(ViewModel.IsDetailsOpen, ViewModel.IsSettingsOpen), Mode=OneWay}">
+                <Border.Transitions>
+                    <TransitionCollection>
+                        <EntranceThemeTransition FromHorizontalOffset="40" />
+                    </TransitionCollection>
+                </Border.Transitions>
+                <Grid>
+                    <TextBlock Text="{x:Bind ViewModel.Strings.DetailsNoSelection, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}"
+                               TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24"
+                               Visibility="{x:Bind h:Ui.Collapsed(ViewModel.HasSelection), Mode=OneWay}" />
+                    <ScrollViewer Padding="20,16" Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+                        <StackPanel Spacing="14">
+                            <TextBlock Text="{x:Bind ViewModel.Strings.DetailsTitle, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.SelectedItem.Name, Mode=OneWay}" Style="{StaticResource PdmSubtitleTextStyle}"
+                                       TextWrapping="Wrap" FlowDirection="LeftToRight" TextAlignment="DetectFromContent" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Border Style="{StaticResource PdmBadgeStyle}">
+                                    <TextBlock Text="{x:Bind ViewModel.SelectedItem.StatusText, Mode=OneWay}" FontSize="12" Foreground="{ThemeResource PdmAccentTextBrush}" />
+                                </Border>
+                                <TextBlock Text="{x:Bind ViewModel.SelectedItem.PercentText, Mode=OneWay}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <InfoBar IsOpen="{x:Bind ViewModel.SelectedItem.HasMessage, Mode=OneWay}" IsClosable="False"
+                                     Severity="{x:Bind Severity(ViewModel.SelectedItem.IsError), Mode=OneWay}"
+                                     Message="{x:Bind ViewModel.SelectedItem.MessageText, Mode=OneWay}" />
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="{x:Bind ViewModel.Strings.DetailsSegments, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" />
+                                <controls:SegmentBar Segments="{x:Bind ViewModel.SelectedItem.Segments, Mode=OneWay}"
+                                                     TotalBytes="{x:Bind TotalAsDouble(ViewModel.SelectedItem.TotalBytes), Mode=OneWay}"
+                                                     FallbackFraction="{x:Bind ViewModel.SelectedItem.Fraction, Mode=OneWay}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="{x:Bind ViewModel.Strings.DetailsSpeedChart, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" />
+                                <Border CornerRadius="{StaticResource PdmCornerMedium}" Background="{ThemeResource PdmSurfaceBrush}" Padding="4">
+                                    <controls:SpeedChart Samples="{x:Bind ViewModel.SelectedItem.SpeedHistory, Mode=OneWay}" />
+                                </Border>
+                            </StackPanel>
+
+                            <Grid ColumnSpacing="12" RowSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind ViewModel.Strings.DetailsSize, Mode=OneWay}" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.SelectedItem.SizeText, Mode=OneWay}" />
+                                <TextBlock Grid.Row="1" Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind ViewModel.Strings.DetailsDownloaded, Mode=OneWay}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.SelectedItem.DownloadedText, Mode=OneWay}" />
+                                <TextBlock Grid.Row="2" Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind ViewModel.Strings.DetailsSpeed, Mode=OneWay}" />
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.SelectedItem.SpeedText, Mode=OneWay}" />
+                                <TextBlock Grid.Row="3" Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind ViewModel.Strings.DetailsEta, Mode=OneWay}" />
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.SelectedItem.EtaText, Mode=OneWay}" />
+                                <TextBlock Grid.Row="4" Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind ViewModel.Strings.DetailsConnections, Mode=OneWay}" />
+                                <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Bind ViewModel.SelectedItem.ConnectionsText, Mode=OneWay}" />
+                                <TextBlock Grid.Row="5" Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind ViewModel.Strings.DetailsPriority, Mode=OneWay}" />
+                                <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Bind ViewModel.SelectedItem.PriorityText, Mode=OneWay}" />
+                                <TextBlock Grid.Row="6" Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind ViewModel.Strings.DetailsAdded, Mode=OneWay}" />
+                                <TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Bind ViewModel.SelectedItem.AddedText, Mode=OneWay}" />
+                                <TextBlock Grid.Row="7" Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind ViewModel.Strings.DetailsCompletedAt, Mode=OneWay}" />
+                                <TextBlock Grid.Row="7" Grid.Column="1" Text="{x:Bind ViewModel.SelectedItem.CompletedText, Mode=OneWay}" />
+                                <TextBlock Grid.Row="8" Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind ViewModel.Strings.DetailsHash, Mode=OneWay}" />
+                                <TextBlock Grid.Row="8" Grid.Column="1" Text="{x:Bind ViewModel.SelectedItem.HashText, Mode=OneWay}" Style="{StaticResource PdmLtrTextStyle}" />
+                            </Grid>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Bind ViewModel.Strings.DetailsUrl, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.SelectedItem.Url, Mode=OneWay}" Style="{StaticResource PdmLtrTextStyle}" MaxLines="4" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Bind ViewModel.Strings.DetailsPath, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.SelectedItem.LocationText, Mode=OneWay}" Style="{StaticResource PdmLtrTextStyle}" MaxLines="4" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="{x:Bind ViewModel.Strings.OpenFile, Mode=OneWay}" Command="{x:Bind ViewModel.OpenFileCommand}"
+                                        IsEnabled="{x:Bind ViewModel.SelectedItem.IsCompleted, Mode=OneWay}" />
+                                <Button Content="{x:Bind ViewModel.Strings.OpenFolder, Mode=OneWay}" Command="{x:Bind ViewModel.OpenFolderCommand}" />
+                            </StackPanel>
+                            <Button Content="{x:Bind ViewModel.Strings.ReplaceLink, Mode=OneWay}" Command="{x:Bind ViewModel.ReplaceLinkCommand}"
+                                    Visibility="{x:Bind ViewModel.SelectedItem.IsError, Mode=OneWay}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- ───────────── Settings ───────────── -->
+            <views:SettingsView x:Name="SettingsPane" Grid.Column="1" Grid.ColumnSpan="2"
+                                Visibility="{x:Bind ViewModel.IsSettingsOpen, Mode=OneWay}" />
+        </Grid>
+    </Grid>
+</UserControl>

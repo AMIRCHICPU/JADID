@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="ParvazDM.App.Views.AddDownloadDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:h="using:ParvazDM.App.Helpers"
+    Title="{x:Bind ViewModel.Strings.AddTitle, Mode=OneWay}"
+    PrimaryButtonText="{x:Bind ViewModel.Strings.AddButton, Mode=OneWay}"
+    CloseButtonText="{x:Bind ViewModel.Strings.Cancel, Mode=OneWay}"
+    DefaultButton="Primary"
+    IsPrimaryButtonEnabled="{x:Bind ViewModel.CanAdd, Mode=OneWay}">
+
+    <ScrollViewer MaxHeight="560" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14" MinWidth="480" Padding="0,0,8,0">
+            <TextBox x:Name="LinksBox" Header="{x:Bind ViewModel.Strings.AddLinksLabel, Mode=OneWay}"
+                     PlaceholderText="{x:Bind ViewModel.Strings.AddLinksPlaceholder, Mode=OneWay}"
+                     Text="{x:Bind ViewModel.Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     AcceptsReturn="True" TextWrapping="NoWrap" Height="120" FlowDirection="LeftToRight"
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+            <TextBlock Text="{x:Bind ViewModel.LinksSummary, Mode=OneWay}" Style="{StaticResource PdmCaptionTextStyle}" Margin="0,-8,0,0" />
+
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Header="{x:Bind ViewModel.Strings.AddFolder, Mode=OneWay}" Text="{x:Bind ViewModel.Folder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" />
+                <Button Grid.Column="1" VerticalAlignment="Bottom" Content="{x:Bind ViewModel.Strings.Browse, Mode=OneWay}" Command="{x:Bind ViewModel.BrowseCommand}" />
+            </Grid>
+
+            <TextBox Header="{x:Bind ViewModel.Strings.AddFileName, Mode=OneWay}" Text="{x:Bind ViewModel.FileName, Mode=TwoWay}"
+                     IsEnabled="{x:Bind ViewModel.IsSingleLink, Mode=OneWay}" FlowDirection="LeftToRight" />
+
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Slider Header="{x:Bind ViewModel.Strings.AddConnections, Mode=OneWay}" Minimum="1" Maximum="16" StepFrequency="1"
+                        TickFrequency="1" TickPlacement="BottomRight" Value="{x:Bind ViewModel.Connections, Mode=TwoWay}" />
+                <ComboBox Grid.Column="1" Header="{x:Bind ViewModel.Strings.Priority, Mode=OneWay}" SelectedIndex="{x:Bind ViewModel.PriorityIndex, Mode=TwoWay}" MinWidth="140">
+                    <ComboBoxItem Content="{x:Bind ViewModel.Strings.PriorityHigh, Mode=OneWay}" />
+                    <ComboBoxItem Content="{x:Bind ViewModel.Strings.PriorityNormal, Mode=OneWay}" />
+                    <ComboBoxItem Content="{x:Bind ViewModel.Strings.PriorityLow, Mode=OneWay}" />
+                </ComboBox>
+            </Grid>
+
+            <TextBox Header="{x:Bind ViewModel.Strings.AddHash, Mode=OneWay}" PlaceholderText="{x:Bind ViewModel.Strings.AddHashPlaceholder, Mode=OneWay}"
+                     Text="{x:Bind ViewModel.ExpectedHash, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight"
+                     IsEnabled="{x:Bind ViewModel.IsSingleLink, Mode=OneWay}" />
+            <TextBlock Text="{x:Bind ViewModel.HashError, Mode=OneWay}" Foreground="{ThemeResource PdmDangerBrush}" FontSize="12"
+                       Visibility="{x:Bind ViewModel.HasHashError, Mode=OneWay}" Margin="0,-8,0,0" />
+
+            <CheckBox Content="{x:Bind ViewModel.Strings.AddCategoryFolders, Mode=OneWay}" IsChecked="{x:Bind ViewModel.UseCategoryFolders, Mode=TwoWay}" />
+            <CheckBox Content="{x:Bind ViewModel.Strings.AddStartNow, Mode=OneWay}" IsChecked="{x:Bind ViewModel.StartNow, Mode=TwoWay}" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

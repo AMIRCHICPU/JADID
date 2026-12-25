@@ -1,0 +1,28 @@
+name: build
+
+on:
+  push:
+    branches: [ main, parvazdm ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build, test and package
+        shell: pwsh
+        run: ./build/build-installer.ps1 -Arch x64 -Version 1.0.${{ github.run_number }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ParvazDM-Setup-x64
+          path: artifacts/installer/*.exe
+          if-no-files-found: error
