@@ -263,13 +263,9 @@
                                                        FlowDirection="LeftToRight" TextAlignment="DetectFromContent" />
                                             <ProgressBar Value="{x:Bind ProgressValue, Mode=OneWay}" IsIndeterminate="{x:Bind IsIndeterminate, Mode=OneWay}"
                                                          ShowError="{x:Bind IsError, Mode=OneWay}" ShowPaused="{x:Bind IsPaused, Mode=OneWay}" Maximum="100" />
-                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind StatusText, Mode=OneWay}" />
-                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="·" />
-                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind DownloadedText, Mode=OneWay}" />
-                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="/" />
-                                                <TextBlock Style="{StaticResource PdmCaptionTextStyle}" Text="{x:Bind SizeText, Mode=OneWay}" />
-                                            </StackPanel>
+                                            <TextBlock Style="{StaticResource PdmCaptionTextStyle}" TextTrimming="CharacterEllipsis" MaxLines="1">
+                                                <Run Text="{x:Bind StatusText, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{x:Bind DownloadedText, Mode=OneWay}" /><Run Text=" / " /><Run Text="{x:Bind SizeText, Mode=OneWay}" />
+                                            </TextBlock>
                                             <TextBlock Text="{x:Bind MessageText, Mode=OneWay}" FontSize="12" TextWrapping="Wrap" MaxLines="2"
                                                        Foreground="{ThemeResource PdmWarningBrush}" Visibility="{x:Bind HasMessage, Mode=OneWay}" />
                                         </StackPanel>

@@ -25,17 +25,17 @@ jobs:
 
       - name: Build, test and package
         shell: pwsh
-        run: ./build/build-installer.ps1 -Arch x64 -Version 1.0.${{ github.run_number }}
+        run: ./build/build-installer.ps1 -Arch x64 -Version 1.0.0
 
-      - name: Show generated App code
+      - name: Install silently, then smoke test the installed app
         shell: pwsh
         run: |
-          Get-ChildItem -Recurse src/ParvazDM.App/obj -Include App.g.i.cs,App.g.cs | Select-Object -First 2 | ForEach-Object { Write-Host "=== $($_.FullName)"; Get-Content $_ | Write-Host }
-          Get-ChildItem artifacts/publish/win-x64 -Include *.pri,*.xbf -Recurse | ForEach-Object { Write-Host $_.FullName $_.Length }
-
-      - name: Smoke test (launch the app)
-        shell: pwsh
-        run: ./build/smoke-test.ps1
+          $setup = Get-ChildItem artifacts/installer/*.exe | Select-Object -First 1
+          Start-Process -FilePath $setup.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\ParvazDM\ParvazDM.exe'
+          if (-not (Test-Path $exe)) { throw "Installer did not install $exe" }
+          Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Programs\ParvazDM\tools') | ForEach-Object { Write-Host $_.Name $_.Length }
+          ./build/smoke-test.ps1 -Exe $exe
 
       - uses: actions/upload-artifact@v4
         if: always()

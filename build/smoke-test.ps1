@@ -41,7 +41,8 @@ if ($alive) { Stop-Process -Id $p.Id -Force }
 $file = Get-ChildItem -Path (Join-Path $env:TEMP 'ParvazSmoke') -Recurse -Filter 'yt-dlp.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($file) {
     $actual = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-    $sums = (Invoke-WebRequest -UseBasicParsing 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS').Content
+    $raw = (Invoke-WebRequest -UseBasicParsing 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS').Content
+    $sums = if ($raw -is [byte[]]) { [System.Text.Encoding]::UTF8.GetString($raw) } else { [string]$raw }
     $expected = ($sums -split "`n" | Where-Object { $_ -match '\syt-dlp\.exe\s*$' } | ForEach-Object { ($_ -split '\s+')[0] }) | Select-Object -First 1
     Write-Host "download sha256=$actual expected=$expected"
     if ($expected -and $actual -ne $expected.ToLowerInvariant()) { throw 'Downloaded file hash does not match.' }
