@@ -132,6 +132,31 @@ public partial class App : Application
     private void OnUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e) =>
         WriteLog("crash.log", e.Message + Environment.NewLine + e.Exception);
 
+    /// <summary>
+    /// PARVAZ_SMOKE=1 (used by the CI smoke test): walks through settings, language, theme and accent so
+    /// screenshots show each state. Never active in normal use.
+    /// </summary>
+    private async Task RunSmokeAsync()
+    {
+        if (_viewModel is null) return;
+        var settings = _viewModel.Settings;
+        await Task.Delay(TimeSpan.FromSeconds(8));
+        _viewModel.IsSettingsOpen = true;
+        WriteLog("trace.log", "SMOKE settings-fa");
+        await Task.Delay(TimeSpan.FromSeconds(5));
+        settings.LanguageIndex = 1;
+        WriteLog("trace.log", "SMOKE settings-en");
+        await Task.Delay(TimeSpan.FromSeconds(5));
+        settings.ThemeIndex = 1;
+        var emerald = settings.Accents.FirstOrDefault(a => a.Key == "Emerald");
+        if (emerald is not null) settings.SelectAccentCommand.Execute(emerald);
+        WriteLog("trace.log", "SMOKE light-emerald");
+        await Task.Delay(TimeSpan.FromSeconds(5));
+        _viewModel.IsSettingsOpen = false;
+        _viewModel.IsDetailsOpen = true;
+        WriteLog("trace.log", "SMOKE list-en-light");
+    }
+
     /// <summary>Appends to a log file in %LOCALAPPDATA%\ParvazDM. Logs stay on this PC and are never sent anywhere.</summary>
     public static void WriteLog(string file, string text)
     {
