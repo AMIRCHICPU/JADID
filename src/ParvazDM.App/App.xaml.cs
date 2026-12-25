@@ -31,6 +31,19 @@ public partial class App : Application
 
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
+        try
+        {
+            await LaunchAsync();
+        }
+        catch (Exception ex)
+        {
+            WriteLog("crash.log", ex.ToString());
+            throw;
+        }
+    }
+
+    private async Task LaunchAsync()
+    {
         var dispatcher = new WinUiDispatcher(DispatcherQueue.GetForCurrentThread());
         var theme = new ThemeService();
         var shell = new ShellService();
@@ -110,15 +123,22 @@ public partial class App : Application
         Application.Current.Exit();
     }
 
-    private void OnUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
+    private void OnUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e) =>
+        WriteLog("crash.log", e.Exception.ToString());
+
+    /// <summary>Appends to a log file in %LOCALAPPDATA%\ParvazDM. Logs stay on this PC and are never sent anywhere.</summary>
+    public static void WriteLog(string file, string text)
     {
         try
         {
             string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ParvazDM");
             Directory.CreateDirectory(dir);
-            File.AppendAllText(Path.Combine(dir, "crash.log"), $"{DateTimeOffset.Now:O} {e.Exception}{Environment.NewLine}");
+            File.AppendAllText(Path.Combine(dir, file), $"{DateTimeOffset.Now:O} {text}{Environment.NewLine}");
         }
         catch (IOException)
+        {
+        }
+        catch (UnauthorizedAccessException)
         {
         }
     }

@@ -19,12 +19,15 @@ function Shot($name) {
     $g.Dispose(); $bmp.Dispose()
 }
 
+$env:PARVAZ_TRACE = '1'
 $p = Start-Process -FilePath $Exe -PassThru
 Start-Sleep -Seconds 20
 Shot 'startup'
 $alive = -not $p.HasExited
 $crash = Join-Path $data 'crash.log'
 if (Test-Path $crash) { Copy-Item $crash $out; Get-Content $crash | Write-Host }
+$trace = Join-Path $data 'trace.log'
+if (Test-Path $trace) { Copy-Item $trace $out; Write-Host '--- trace (first chance exceptions) ---'; Get-Content $trace -TotalCount 200 | Write-Host }
 if ($alive) { Stop-Process -Id $p.Id -Force }
 Write-Host "alive=$alive exitcode=$(if ($p.HasExited) { $p.ExitCode })"
 Get-WinEvent -LogName Application -MaxEvents 30 -ErrorAction SilentlyContinue |

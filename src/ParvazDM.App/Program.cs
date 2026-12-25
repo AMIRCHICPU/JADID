@@ -14,6 +14,13 @@ public static class Program
     {
         WinRT.ComWrappersSupport.InitializeComWrappers();
 
+        // Diagnostics for troubleshooting: PARVAZ_TRACE=1 logs every exception, handled or not.
+        if (Environment.GetEnvironmentVariable("PARVAZ_TRACE") == "1")
+        {
+            AppDomain.CurrentDomain.FirstChanceException += (_, e) => App.WriteLog("trace.log", e.Exception.ToString());
+        }
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => App.WriteLog("crash.log", e.ExceptionObject.ToString() ?? "unknown");
+
         var current = AppInstance.FindOrRegisterForKey(InstanceKey);
         if (!current.IsCurrent)
         {
