@@ -20,9 +20,14 @@ function Shot($name) {
 }
 
 $env:PARVAZ_TRACE = '1'
+$env:PARVAZ_SMOKE = '1'
 $p = Start-Process -FilePath $Exe -PassThru
-Start-Sleep -Seconds 20
-Shot 'startup'
+# The app walks through its states on a timer (see App.RunSmokeAsync); capture each one.
+Start-Sleep -Seconds 7;  Shot '1-list-fa-dark'
+Start-Sleep -Seconds 5;  Shot '2-settings-fa'
+Start-Sleep -Seconds 5;  Shot '3-settings-en'
+Start-Sleep -Seconds 5;  Shot '4-settings-en-light-emerald'
+Start-Sleep -Seconds 5;  Shot '5-list-en-light'
 $alive = -not $p.HasExited
 $crash = Join-Path $data 'crash.log'
 if (Test-Path $crash) { Copy-Item $crash $out; Get-Content $crash | Write-Host }

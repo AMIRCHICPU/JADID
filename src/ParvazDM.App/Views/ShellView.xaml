@@ -125,14 +125,17 @@
                     <!-- Toolbar -->
                     <Grid Padding="12,10" ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" MaxWidth="340" />
-                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="2*" MinWidth="150" MaxWidth="320" />
+                            <ColumnDefinition Width="3*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBox x:Name="SearchBox" Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  PlaceholderText="{x:Bind ViewModel.Strings.SearchPlaceholder, Mode=OneWay}" VerticalAlignment="Center" />
 
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" HorizontalAlignment="Center">
+                        <!-- Scrolls sideways instead of clipping when the window is narrow. -->
+                        <ScrollViewer Grid.Column="1" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Hidden"
+                                      VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+                        <StackPanel Orientation="Horizontal" Spacing="2" HorizontalAlignment="Center">
                             <Button Style="{StaticResource PdmToolbarButtonStyle}" Command="{x:Bind ViewModel.ResumeCommand}"
                                     ToolTipService.ToolTip="{x:Bind ViewModel.Strings.Resume, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
                                 <FontIcon Glyph="&#xE768;" FontSize="16" />
@@ -179,6 +182,7 @@
                                 <FontIcon Glyph="&#xE71A;" FontSize="16" />
                             </Button>
                         </StackPanel>
+                        </ScrollViewer>
 
                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2">
                             <DropDownButton x:Name="SortButton" Background="Transparent" BorderThickness="0"

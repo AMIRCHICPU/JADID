@@ -39,6 +39,15 @@ public sealed partial class ShellView : UserControl
         };
         SyncSectionSelection();
 
+        // On a small screen start with the details panel closed so the list keeps its room; the toggle still opens it.
+        bool sized = false;
+        SizeChanged += (_, e) =>
+        {
+            if (sized || e.NewSize.Width <= 0) return;
+            sized = true;
+            if (e.NewSize.Width < 1100) ViewModel.IsDetailsOpen = false;
+        };
+
         Clipboard.ContentChanged += (_, _) => DispatcherQueue.TryEnqueue(async () => await ReadClipboardAsync());
         // Also check when the window is focused again, since a copy made in a browser may not raise the event here.
         bool hooked = false;

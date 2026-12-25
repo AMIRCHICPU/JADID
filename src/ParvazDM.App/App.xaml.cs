@@ -49,7 +49,6 @@ public partial class App : Application
 
     private async Task LaunchAsync()
     {
-        if (Environment.GetEnvironmentVariable("PARVAZ_TRACE") == "1") Diagnose();
         var dispatcher = new WinUiDispatcher(DispatcherQueue.GetForCurrentThread());
         var theme = new ThemeService();
         var shell = new ShellService();
@@ -98,6 +97,7 @@ public partial class App : Application
         else _window.Activate();
 
         await _viewModel.InitializeAsync();
+        if (Environment.GetEnvironmentVariable("PARVAZ_SMOKE") == "1") _ = RunSmokeAsync();
     }
 
     public void ShowWindow()
@@ -131,38 +131,6 @@ public partial class App : Application
 
     private void OnUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e) =>
         WriteLog("crash.log", e.Message + Environment.NewLine + e.Exception);
-
-    /// <summary>Builds each view on its own so a startup failure names the view that caused it (PARVAZ_TRACE=1 only).</summary>
-    private static void Diagnose()
-    {
-        foreach (var (name, create) in new (string, Func<object>)[]
-        {
-            ("count", () => $"{Application.Current.Resources.Count} merged={Application.Current.Resources.MergedDictionaries.Count} themes={Application.Current.Resources.ThemeDictionaries.Count} keys={string.Join(",", Application.Current.Resources.Keys.Take(12))}"),
-            ("AccentButtonStyle", () => Application.Current.Resources["AccentButtonStyle"]),
-            ("PdmCornerLarge", () => Application.Current.Resources["PdmCornerLarge"]),
-            ("PdmAccentBrush", () => Application.Current.Resources["PdmAccentBrush"]),
-            ("PdmBodyTextStyle", () => Application.Current.Resources["PdmBodyTextStyle"]),
-            ("PdmTitleTextStyle", () => Application.Current.Resources["PdmTitleTextStyle"]),
-            ("PdmBadgeStyle", () => Application.Current.Resources["PdmBadgeStyle"]),
-            ("PdmCardStyle", () => new Microsoft.UI.Xaml.Controls.Border { Style = (Style)Application.Current.Resources["PdmCardStyle"] }),
-            ("PdmLtrTextStyle", () => new Microsoft.UI.Xaml.Controls.TextBlock { Style = (Style)Application.Current.Resources["PdmLtrTextStyle"] }),
-            ("PdmSidebarListItemStyle", () => new Microsoft.UI.Xaml.Controls.ListViewItem { Style = (Style)Application.Current.Resources["PdmSidebarListItemStyle"] }),
-            ("PdmToolbarButtonStyle", () => new Microsoft.UI.Xaml.Controls.Button { Style = (Style)Application.Current.Resources["PdmToolbarButtonStyle"] }),
-            ("SettingsView", () => new Views.SettingsView()),
-            ("ShellView", () => new Views.ShellView()),
-        })
-        {
-            try
-            {
-                var value = create();
-                WriteLog("trace.log", "DIAG ok " + name + " = " + value);
-            }
-            catch (Exception ex)
-            {
-                WriteLog("trace.log", $"DIAG fail {name}: 0x{ex.HResult:X8} {ex}");
-            }
-        }
-    }
 
     /// <summary>Appends to a log file in %LOCALAPPDATA%\ParvazDM. Logs stay on this PC and are never sent anywhere.</summary>
     public static void WriteLog(string file, string text)
