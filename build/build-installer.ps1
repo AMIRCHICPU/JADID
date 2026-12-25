@@ -44,24 +44,44 @@ if (Test-Path $publish) { Remove-Item -Recurse -Force $publish }
     -p:Version=$Version -p:SelfContained=true -p:WindowsAppSDKSelfContained=true -o $publish
 if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
 
-function Get-Cached($url, $name) {
+function Get-Cached([string[]] $urls, $name) {
     $path = Join-Path $cache $name
-    if (-not (Test-Path $path)) {
-        Write-Host "    downloading $url"
-        Invoke-WebRequest -Uri $url -OutFile $path -UseBasicParsing
+    if (Test-Path $path) { return $path }
+    foreach ($url in $urls) {
+        for ($try = 1; $try -le 3; $try++) {
+            try {
+                Write-Host "    downloading $url"
+                Invoke-WebRequest -Uri $url -OutFile $path -UseBasicParsing
+                return $path
+            } catch {
+                Write-Host "    failed ($($_.Exception.Message))"
+                Remove-Item $path -ErrorAction SilentlyContinue
+                Start-Sleep -Seconds (3 * $try)
+            }
+        }
     }
-    return $path
+    throw "Could not download $name"
+}
+
+# BtbN replaces its 'latest' release daily, so look up the current asset name instead of guessing it.
+function Get-BtbNUrl([string] $pattern) {
+    try {
+        $rel = Invoke-RestMethod -Uri 'https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/latest' -Headers @{ 'User-Agent' = 'ParvazDM-build' }
+        $asset = $rel.assets | Where-Object { $_.name -like $pattern } | Select-Object -First 1
+        if ($asset) { return $asset.browser_download_url }
+    } catch { Write-Host "    BtbN lookup failed: $($_.Exception.Message)" }
+    return $null
 }
 
 Step 'Bundling yt-dlp, FFmpeg and Deno'
 New-Item -ItemType Directory -Force -Path $tools | Out-Null
 if ($Arch -eq 'arm64') {
     Copy-Item (Get-Cached 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_arm64.exe' 'yt-dlp_arm64.exe') (Join-Path $tools 'yt-dlp.exe')
-    $ffZip = Get-Cached 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-lgpl.zip' 'ffmpeg-arm64.zip'
+    $ffZip = Get-Cached (@((Get-BtbNUrl 'ffmpeg-n*-winarm64-lgpl-[0-9]*.zip'), (Get-BtbNUrl 'ffmpeg-master-latest-winarm64-lgpl.zip'), 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-lgpl.zip') | Where-Object { $_ }) 'ffmpeg-arm64.zip'
     $denoZip = Get-Cached 'https://github.com/denoland/deno/releases/latest/download/deno-aarch64-pc-windows-msvc.zip' 'deno-arm64.zip'
 } else {
     Copy-Item (Get-Cached 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe' 'yt-dlp.exe') (Join-Path $tools 'yt-dlp.exe')
-    $ffZip = Get-Cached 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl.zip' 'ffmpeg-x64.zip'
+    $ffZip = Get-Cached (@((Get-BtbNUrl 'ffmpeg-n*-win64-lgpl-[0-9]*.zip'), (Get-BtbNUrl 'ffmpeg-master-latest-win64-lgpl.zip'), 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-lgpl.zip', 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip') | Where-Object { $_ }) 'ffmpeg-x64.zip'
     $denoZip = Get-Cached 'https://github.com/denoland/deno/releases/latest/download/deno-x86_64-pc-windows-msvc.zip' 'deno-x64.zip'
 }
 
