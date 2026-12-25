@@ -137,6 +137,13 @@ public partial class App : Application
     {
         foreach (var (name, create) in new (string, Func<object>)[]
         {
+            ("count", () => Application.Current.Resources.Count),
+            ("AccentButtonStyle", () => Application.Current.Resources["AccentButtonStyle"]),
+            ("PdmCornerLarge", () => Application.Current.Resources["PdmCornerLarge"]),
+            ("PdmAccentBrush", () => Application.Current.Resources["PdmAccentBrush"]),
+            ("PdmBodyTextStyle", () => Application.Current.Resources["PdmBodyTextStyle"]),
+            ("PdmTitleTextStyle", () => Application.Current.Resources["PdmTitleTextStyle"]),
+            ("PdmBadgeStyle", () => Application.Current.Resources["PdmBadgeStyle"]),
             ("PdmCardStyle", () => new Microsoft.UI.Xaml.Controls.Border { Style = (Style)Application.Current.Resources["PdmCardStyle"] }),
             ("PdmLtrTextStyle", () => new Microsoft.UI.Xaml.Controls.TextBlock { Style = (Style)Application.Current.Resources["PdmLtrTextStyle"] }),
             ("PdmSidebarListItemStyle", () => new Microsoft.UI.Xaml.Controls.ListViewItem { Style = (Style)Application.Current.Resources["PdmSidebarListItemStyle"] }),
@@ -152,7 +159,7 @@ public partial class App : Application
             }
             catch (Exception ex)
             {
-                WriteLog("trace.log", $"DIAG fail {name}: {ex.Message} | {ex.InnerException?.Message}");
+                WriteLog("trace.log", $"DIAG fail {name}: 0x{ex.HResult:X8} {ex}");
             }
         }
     }
