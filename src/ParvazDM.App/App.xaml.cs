@@ -137,6 +137,10 @@ public partial class App : Application
     {
         foreach (var (name, create) in new (string, Func<object>)[]
         {
+            ("PdmCardStyle", () => new Microsoft.UI.Xaml.Controls.Border { Style = (Style)Application.Current.Resources["PdmCardStyle"] }),
+            ("PdmLtrTextStyle", () => new Microsoft.UI.Xaml.Controls.TextBlock { Style = (Style)Application.Current.Resources["PdmLtrTextStyle"] }),
+            ("PdmSidebarListItemStyle", () => new Microsoft.UI.Xaml.Controls.ListViewItem { Style = (Style)Application.Current.Resources["PdmSidebarListItemStyle"] }),
+            ("PdmToolbarButtonStyle", () => new Microsoft.UI.Xaml.Controls.Button { Style = (Style)Application.Current.Resources["PdmToolbarButtonStyle"] }),
             ("SettingsView", () => new Views.SettingsView()),
             ("ShellView", () => new Views.ShellView()),
         })

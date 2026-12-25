@@ -202,8 +202,4 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
-    <CornerRadius x:Key="PdmCornerLarge">12</CornerRadius>
-    <CornerRadius x:Key="PdmCornerMedium">8</CornerRadius>
-    <CornerRadius x:Key="PdmCornerSmall">4</CornerRadius>
-    <x:Double x:Key="PdmDetailsWidth">340</x:Double>
 </ResourceDictionary>

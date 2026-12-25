@@ -3,6 +3,12 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- Sizes live here because StaticResource cannot see a sibling merged dictionary. -->
+    <CornerRadius x:Key="PdmCornerLarge">12</CornerRadius>
+    <CornerRadius x:Key="PdmCornerMedium">8</CornerRadius>
+    <CornerRadius x:Key="PdmCornerSmall">4</CornerRadius>
+    <x:Double x:Key="PdmDetailsWidth">340</x:Double>
+
     <Style x:Key="PdmTitleTextStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="20" />
         <Setter Property="FontWeight" Value="SemiBold" />
@@ -92,10 +98,4 @@
         <Setter Property="MinWidth" Value="24" />
     </Style>
 
-    <!-- Short, soft motion for panels and rows. -->
-    <TransitionCollection x:Key="PdmListTransitions">
-        <AddDeleteThemeTransition />
-        <ContentThemeTransition />
-        <ReorderThemeTransition />
-    </TransitionCollection>
 </ResourceDictionary>

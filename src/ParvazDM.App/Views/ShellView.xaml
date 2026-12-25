@@ -218,7 +218,14 @@
                         <ListView x:Name="DownloadList" ItemsSource="{x:Bind ViewModel.Items}" SelectionMode="Extended"
                                   ItemContainerStyle="{StaticResource PdmDownloadRowStyle}" SelectionChanged="OnDownloadSelectionChanged"
                                   DoubleTapped="OnRowDoubleTapped" RightTapped="OnRowRightTapped"
-                                  ItemContainerTransitions="{StaticResource PdmListTransitions}" Padding="0,0,0,12">
+                                  Padding="0,0,0,12">
+                            <ListView.ItemContainerTransitions>
+                                <TransitionCollection>
+                                    <AddDeleteThemeTransition />
+                                    <ContentThemeTransition />
+                                    <ReorderThemeTransition />
+                                </TransitionCollection>
+                            </ListView.ItemContainerTransitions>
                             <ListView.ContextFlyout>
                                 <MenuFlyout x:Name="RowMenu">
                                     <MenuFlyoutItem Text="{x:Bind ViewModel.Strings.Resume, Mode=OneWay}" Command="{x:Bind ViewModel.ResumeCommand}" Icon="Play" />
