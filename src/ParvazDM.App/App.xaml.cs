@@ -137,7 +137,7 @@ public partial class App : Application
     {
         foreach (var (name, create) in new (string, Func<object>)[]
         {
-            ("count", () => Application.Current.Resources.Count),
+            ("count", () => $"{Application.Current.Resources.Count} merged={Application.Current.Resources.MergedDictionaries.Count} themes={Application.Current.Resources.ThemeDictionaries.Count} keys={string.Join(",", Application.Current.Resources.Keys.Take(12))}"),
             ("AccentButtonStyle", () => Application.Current.Resources["AccentButtonStyle"]),
             ("PdmCornerLarge", () => Application.Current.Resources["PdmCornerLarge"]),
             ("PdmAccentBrush", () => Application.Current.Resources["PdmAccentBrush"]),
@@ -154,8 +154,8 @@ public partial class App : Application
         {
             try
             {
-                create();
-                WriteLog("trace.log", "DIAG ok " + name);
+                var value = create();
+                WriteLog("trace.log", "DIAG ok " + name + " = " + value);
             }
             catch (Exception ex)
             {
