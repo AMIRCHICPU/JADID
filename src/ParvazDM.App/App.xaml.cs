@@ -23,6 +23,11 @@ public partial class App : Application
         _startMinimized = startMinimized;
         InitializeComponent();
         UnhandledException += OnUnhandledException;
+        if (Environment.GetEnvironmentVariable("PARVAZ_TRACE") == "1")
+        {
+            DebugSettings.XamlResourceReferenceFailed += (_, e) => WriteLog("trace.log", "XAML resource: " + e.Message);
+            DebugSettings.BindingFailed += (_, e) => WriteLog("trace.log", "Binding: " + e.Message);
+        }
     }
 
     public static new App Current => (App)Application.Current;
@@ -124,7 +129,7 @@ public partial class App : Application
     }
 
     private void OnUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e) =>
-        WriteLog("crash.log", e.Exception.ToString());
+        WriteLog("crash.log", e.Message + Environment.NewLine + e.Exception);
 
     /// <summary>Appends to a log file in %LOCALAPPDATA%\ParvazDM. Logs stay on this PC and are never sent anywhere.</summary>
     public static void WriteLog(string file, string text)
